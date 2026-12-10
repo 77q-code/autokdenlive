@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡点剪辑台 · Kdenlive 引擎</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">✂</div>
+  <div>
+    <h1>卡点剪辑台</h1>
+    <p>Kdenlive（MLT）引擎 · 全自动按节拍切镜 + 推镜</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2><span>1</span>上传素材</h2>
+    <label class="drop" id="videoDrop">
+      <input type="file" id="videoInput" accept="video/*">
+      <div class="drop-inner">
+        <strong id="videoName">拖入视频，或点击选择</strong>
+        <small id="videoMeta">支持 mp4 / mov / mkv / webm</small>
+      </div>
+    </label>
+    <div class="row">
+      <span class="muted">可选：换一首音乐</span>
+      <label class="ghost">
+        <input type="file" id="audioInput" accept="audio/*">
+        <span>选择音乐</span>
+      </label>
+      <span id="audioName" class="muted">未选择（默认用视频原声）</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span>2</span>分析节拍</h2>
+    <button id="analyzeBtn" disabled>开始分析</button>
+    <div class="stats">
+      <div><b id="bpm">—</b><span>BPM</span></div>
+      <div><b id="dur">—</b><span>时长(s)</span></div>
+      <div><b id="beatCount">—</b><span>节拍点</span></div>
+    </div>
+    <p class="muted" id="analyzeMsg">先上传视频，再分析；有音乐时用音乐的节拍。</p>
+  </section>
+
+  <section class="card">
+    <h2><span>3</span>剪辑参数</h2>
+    <div class="row">
+      <label>切镜密度
+        <select id="density">
+          <option value="1">每 1 拍切一次（最碎）</option>
+          <option value="2">每 2 拍切一次</option>
+          <option value="4" selected>每 4 拍切一次</option>
+          <option value="8">每 8 拍切一次（最稳）</option>
+        </select>
+      </label>
+      <label>镜头变焦
+        <select id="zoom">
+          <option value="none">不推镜</option>
+          <option value="light" selected>轻微推镜</option>
+          <option value="strong">强推镜</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>输出文件名
+        <input id="outName" value="卡点成片">
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span>4</span>渲染出片</h2>
+    <button id="renderBtn" disabled>开始渲染</button>
+    <div class="progress"><div id="bar"></div></div>
+    <div id="jobMsg" class="muted">等待开始</div>
+    <p class="muted">渲染速度取决于视频长度，45 秒 1080p 大约需要 1–3 分钟。</p>
+    <div id="result" class="result hidden">
+      <video id="player" controls playsinline></video>
+      <a id="download" class="btn" download>下载 mp4</a>
+    </div>
+  </section>
+</main>
+
+<footer>本地运行 · 渲染使用 melt（Kdenlive 的 MLT 引擎）</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
